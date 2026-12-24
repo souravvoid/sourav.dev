@@ -71,6 +71,8 @@ copy-to-clipboard action instead, so nothing pretends to send.
 All project URLs point at public repositories that were verified during the
 build:
 
+- `mini-snowflake`
+- `TicketFlow`
 - `DPI-Engine---Deep-Packet-Inspection-System`
 - `filedrop` (PeerLink)
 - `Crime-Hotspot-Prediction-and-Patrol-Optimization-System` (OptiPatrol)

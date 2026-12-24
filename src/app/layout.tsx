@@ -34,7 +34,6 @@ export const metadata: Metadata = {
   keywords: [
     "Sourav",
     "backend engineer",
-    "systems engineer",
     "C++",
     "Python",
     "FastAPI",

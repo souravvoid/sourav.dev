@@ -1,5 +1,14 @@
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Map, Network, Search, Share2, type LucideIcon } from "lucide-react";
+import {
+  ArrowUpRight,
+  Map,
+  Network,
+  Search,
+  Share2,
+  Snowflake,
+  Ticket,
+  type LucideIcon,
+} from "lucide-react";
 import type { Project } from "@/content/portfolio";
 
 const projectIcons: Record<Project["icon"], LucideIcon> = {
@@ -7,6 +16,8 @@ const projectIcons: Record<Project["icon"], LucideIcon> = {
   share: Share2,
   map: Map,
   search: Search,
+  ticket: Ticket,
+  snowflake: Snowflake,
 };
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {

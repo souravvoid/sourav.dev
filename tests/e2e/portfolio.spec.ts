@@ -41,7 +41,7 @@ test("renders metadata, sections, and loaded imagery without console errors", as
 
   await page.reload();
 
-  await expect(page).toHaveTitle(/Sourav — Backend & Systems Engineer/);
+  await expect(page).toHaveTitle(/Sourav — Backend Engineer/);
   await expect(page.getByRole("heading", { level: 1, name: "Sourav" })).toBeVisible();
 
   for (const id of sectionIds) {
@@ -80,7 +80,7 @@ test("project, social, and résumé links are present and valid", async ({ page 
   const projectLinks = page.locator(
     '#work a[aria-label*="open the repository on GitHub"]',
   );
-  await expect(projectLinks).toHaveCount(4);
+  await expect(projectLinks).toHaveCount(6);
 
   for (const link of await projectLinks.all()) {
     await expect(link).toHaveAttribute("target", "_blank");

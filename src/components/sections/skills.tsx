@@ -5,7 +5,7 @@ export function SkillsSection() {
   return (
     <Section id="stack" index="02" label="stack" aside="tools I reach for">
       <p className="max-w-[56ch] text-[14.5px] leading-[1.75] text-foreground/75">
-        A working toolkit rather than a checklist — chosen for the kind of systems I
+        A working toolkit rather than a checklist — chosen for the kind of backends I
         like to build.
       </p>
 

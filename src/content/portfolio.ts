@@ -9,10 +9,10 @@ export const site = {
   name: "Sourav",
   /** TODO: add your full name if you want it shown. */
   fullName: "Sourav",
-  role: "Backend & Systems Engineer",
+  role: "Backend Engineer",
   location: "Uttarakhand, India",
   timeZone: "Asia/Kolkata",
-  availability: "Open to backend & systems roles",
+  availability: "Open to backend roles",
   /** TODO: replace with your real email address. */
   email: "souravsemwal1@gmail.com",
   /** TODO: optional. Leave empty to keep it off the website. */
@@ -24,7 +24,7 @@ export const site = {
   resume: "/cv.pdf" as string | null,
   url: "https://sourav-portfolio.vercel.app",
   description:
-    "Sourav is a backend and systems engineer from Uttarakhand, India. He builds APIs, networking tools and data systems in Python, C++ and Java.",
+    "Sourav is a backend engineer from Uttarakhand, India. He builds APIs, booking backends, ID services and networking tools in Python, C++ and Java.",
 } as const;
 
 export const nav = [
@@ -42,19 +42,19 @@ export const intro = {
   },
   paragraphs: [
     "I'm Sourav, a computer science student and backend engineer from Uttarakhand, India. I work across APIs, databases, sockets and the protocols in between.",
-    "I've built a C++ deep packet inspection engine, an end-to-end encrypted peer-to-peer file transfer app, and geospatial APIs in Python. I like understanding systems under the hood — then shipping them.",
+    "I've built a double-booking-proof ticket backend and a Snowflake ID generator in Python, a C++ deep packet inspection engine, and geospatial APIs. I like understanding how things work under the hood — then shipping them.",
   ],
 } as const;
 
 export const facts = [
   { value: "2028", label: "B.Tech CSE, expected", icon: "graduation" },
-  { value: "04", label: "featured projects", icon: "folder" },
-  { value: "C++", label: "low-level systems", icon: "terminal" },
+  { value: "06", label: "featured projects", icon: "folder" },
+  { value: "C++", label: "low-level networking", icon: "terminal" },
 ] as const;
 
 export const focus = [
   {
-    title: "Backend systems",
+    title: "Backend services",
     description: "APIs, data models and services with Python, FastAPI and SQL.",
     icon: "server",
   },
@@ -81,12 +81,12 @@ export const skillGroups = [
     skills: ["C++", "Java", "Python", "SQL", "Bash"],
   },
   {
-    title: "systems",
+    title: "networking",
     skills: ["Linux (Fedora)", "raw sockets", "libpcap", "POSIX APIs", "TCP/IP internals"],
   },
   {
     title: "backend & data",
-    skills: ["FastAPI", "REST APIs", "SQLAlchemy", "PostgreSQL", "MySQL", "SQLite"],
+    skills: ["FastAPI", "REST APIs", "SQLAlchemy", "PostgreSQL", "MySQL", "SQLite", "Redis"],
   },
   {
     title: "security",
@@ -110,10 +110,32 @@ export type Project = {
   href: string;
   year: string;
   glow: string;
-  icon: "network" | "share" | "map" | "search";
+  icon: "network" | "share" | "map" | "search" | "ticket" | "snowflake";
 };
 
 export const projects: Project[] = [
+  {
+    title: "Mini-Snowflake",
+    kicker: "Distributed ID generator, in Python",
+    description:
+      "Time-sortable 64-bit Snowflake IDs with clock-rollback handling and restart-safe local state, served over a FastAPI + PostgreSQL demo with deterministic tests and benchmarks.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "Snowflake IDs"],
+    href: "https://github.com/souravvoid/mini-snowflake",
+    year: "2026",
+    glow: "#22d3ee",
+    icon: "snowflake",
+  },
+  {
+    title: "TicketFlow",
+    kicker: "Double-booking-proof ticket backend",
+    description:
+      "FastAPI backend that prevents two users confirming the same seat: atomic Redis holds plus a PostgreSQL partial unique index as the final authority, with mock payments, signed webhooks and load tests.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "Redis"],
+    href: "https://github.com/souravvoid/TicketFlow",
+    year: "2026",
+    glow: "#f472b6",
+    icon: "ticket",
+  },
   {
     title: "DPI Engine",
     kicker: "Deep packet inspection, in C++",
@@ -190,7 +212,7 @@ export const timeline = [
     icon: "graduation",
   },
   {
-    title: "Self-directed systems study",
+    title: "Self-directed backend study",
     org: "Linux · networking · cryptography",
     period: "2024 — present",
     description:
@@ -200,6 +222,16 @@ export const timeline = [
 ] as const;
 
 export const highlights = [
+  {
+    text: "Built a Snowflake-style ID generator in Python with clock-rollback handling, a FastAPI + PostgreSQL demo, and benchmarks.",
+    source: "Mini-Snowflake",
+    href: "https://github.com/souravvoid/mini-snowflake",
+  },
+  {
+    text: "Built a ticket-booking backend where Redis locks and a PostgreSQL partial unique index prevent double bookings.",
+    source: "TicketFlow",
+    href: "https://github.com/souravvoid/TicketFlow",
+  },
   {
     text: "Built a C++ DPI engine that classifies traffic from PCAP captures and enforces blocking rules.",
     source: "DPI Engine",
@@ -229,5 +261,5 @@ export const contact = {
     after: ".",
   },
   body:
-    "I'm open to backend and systems engineering roles, internships and interesting collaborations. Email is the fastest way to reach me.",
+    "I'm open to backend engineering roles, internships and interesting collaborations. Email is the fastest way to reach me.",
 } as const;
