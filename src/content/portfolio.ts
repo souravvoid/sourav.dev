@@ -118,7 +118,7 @@ export const projects: Project[] = [
     title: "Mini-Snowflake",
     kicker: "Distributed ID generator, in Python",
     description:
-      "Time-sortable 64-bit Snowflake IDs with clock-rollback handling and restart-safe local state, served over a FastAPI + PostgreSQL demo with deterministic tests and benchmarks.",
+      "Problem: distributed services need unique, time-ordered IDs. 64-bit Snowflake generator with clock-rollback handling, FastAPI + PostgreSQL demo, deterministic tests and benchmarks.",
     tags: ["Python", "FastAPI", "PostgreSQL", "Snowflake IDs"],
     href: "https://github.com/souravvoid/mini-snowflake",
     year: "2026",
@@ -129,7 +129,7 @@ export const projects: Project[] = [
     title: "TicketFlow",
     kicker: "Double-booking-proof ticket backend",
     description:
-      "FastAPI backend that prevents two users confirming the same seat: atomic Redis holds plus a PostgreSQL partial unique index as the final authority, with mock payments, signed webhooks and load tests.",
+      "Problem: two users can confirm the same seat. Atomic Redis holds + PostgreSQL partial unique index so only one booking wins, with mock payments and signed webhooks.",
     tags: ["Python", "FastAPI", "PostgreSQL", "Redis"],
     href: "https://github.com/souravvoid/TicketFlow",
     year: "2026",
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     title: "DPI Engine",
     kicker: "Deep packet inspection, in C++",
     description:
-      "Reads PCAP captures, extracts TLS SNI and HTTP Host headers, classifies traffic by application and applies blocking rules.",
+      "Problem: what is actually on the wire? C++ engine that reads PCAP captures, extracts TLS SNI + HTTP Host, classifies traffic, and enforces blocking rules.",
     tags: ["C++", "libpcap", "Linux", "networking"],
     href: "https://github.com/souravvoid/DPI-Engine---Deep-Packet-Inspection-System",
     year: "2026",
@@ -151,7 +151,7 @@ export const projects: Project[] = [
     title: "PeerLink",
     kicker: "Serverless P2P file transfer",
     description:
-      "Direct device-to-device transfer over a LAN. Invite-code pairing, Java 21 virtual threads and end-to-end encryption — no cloud in the middle.",
+      "Problem: sending files should not need a cloud. Serverless LAN transfer with invite-code pairing, Java 21 virtual threads, and end-to-end encryption.",
     tags: ["Java 21", "JavaFX", "TCP/IP", "cryptography"],
     href: "https://github.com/souravvoid/filedrop",
     year: "2026",
@@ -162,7 +162,7 @@ export const projects: Project[] = [
     title: "OptiPatrol",
     kicker: "Crime hotspot prediction",
     description:
-      "Geospatial platform that clusters historical crime data and generates patrol routes over a weighted density graph. FastAPI, SQLAlchemy and React.",
+      "Problem: patrols planned by guesswork. Geospatial APIs cluster crime history over a weighted density graph to generate patrol routes.",
     tags: ["Python", "FastAPI", "SQLAlchemy", "React"],
     href: "https://github.com/souravvoid/Crime-Hotspot-Prediction-and-Patrol-Optimization-System",
     year: "2026",
@@ -173,7 +173,7 @@ export const projects: Project[] = [
     title: "Khoji",
     kicker: "Offline-first AI workspace",
     description:
-      "Drop in PDFs, DOCX, PPTX or images to get semantic search, flashcards and grounded chat — entirely on your machine, with no internet required.",
+      "Problem: searching your own documents offline. Local-first workspace for PDFs/DOCX/images — semantic search, flashcards and grounded chat, no internet needed.",
     tags: ["TypeScript", "local AI", "RAG", "search"],
     href: "https://github.com/souravvoid/khoji",
     year: "2026",
