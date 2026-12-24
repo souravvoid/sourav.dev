@@ -49,7 +49,7 @@ export const intro = {
 export const facts = [
   { value: "2028", label: "B.Tech CSE, expected", icon: "graduation" },
   { value: "06", label: "featured projects", icon: "folder" },
-  { value: "C++", label: "low-level networking", icon: "terminal" },
+  { value: "Python", label: "FastAPI backends", icon: "terminal" },
 ] as const;
 
 export const focus = [
@@ -77,16 +77,16 @@ export const focus = [
 
 export const skillGroups = [
   {
+    title: "backend & data",
+    skills: ["FastAPI", "REST APIs", "SQLAlchemy", "PostgreSQL", "MySQL", "SQLite", "Redis"],
+  },
+  {
     title: "languages",
     skills: ["C++", "Java", "Python", "SQL", "Bash"],
   },
   {
     title: "networking",
     skills: ["Linux (Fedora)", "raw sockets", "libpcap", "POSIX APIs", "TCP/IP internals"],
-  },
-  {
-    title: "backend & data",
-    skills: ["FastAPI", "REST APIs", "SQLAlchemy", "PostgreSQL", "MySQL", "SQLite", "Redis"],
   },
   {
     title: "security",
@@ -110,7 +110,7 @@ export type Project = {
   href: string;
   year: string;
   glow: string;
-  icon: "network" | "share" | "map" | "search" | "ticket" | "snowflake";
+  icon: "network" | "share" | "map" | "search" | "ticket" | "snowflake" | "briefcase";
 };
 
 export const projects: Project[] = [
@@ -159,15 +159,15 @@ export const projects: Project[] = [
     icon: "share",
   },
   {
-    title: "OptiPatrol",
-    kicker: "Crime hotspot prediction",
+    title: "Job Feed Starter",
+    kicker: "Fresher job feed API, in Python",
     description:
-      "Problem: patrols planned by guesswork. Geospatial APIs cluster crime history over a weighted density graph to generate patrol routes.",
-    tags: ["Python", "FastAPI", "SQLAlchemy", "React"],
-    href: "https://github.com/souravvoid/Crime-Hotspot-Prediction-and-Patrol-Optimization-System",
+      "Problem: freshers can't find entry-level roles easily. Python/FastAPI service that cleans 325 listings, filters fresher-friendly jobs, and removes duplicates.",
+    tags: ["Python", "FastAPI", "REST APIs"],
+    href: "https://github.com/souravvoid/job-feed-starter",
     year: "2026",
     glow: "#60a5fa",
-    icon: "map",
+    icon: "briefcase",
   },
   {
     title: "Khoji",
@@ -192,6 +192,20 @@ export const hackathon = {
   href: "https://github.com/souravvoid/GitKitty",
   updated: "Nov 2026",
   glow: "#fb7185",
+} as const;
+
+export const contribution = {
+  name: "olake-go",
+  event: "datazip-inc/olake-go",
+  status: "PR open",
+  description:
+    "Open-source contribution: fixing MariaDB _cdc_timestamp precision — restoring microsecond timestamps for CDC streams instead of whole-second header values.",
+  tags: ["Go", "MySQL", "MariaDB", "CDC"],
+  href: "https://github.com/datazip-inc/olake-go/pull/1413",
+  updated: "Dec 2026",
+  glow: "#fb923c",
+  eyebrow: "contributing · Go",
+  command: "gh pr view 1413",
 } as const;
 
 export const timeline = [
@@ -243,9 +257,9 @@ export const highlights = [
     href: "https://github.com/souravvoid/filedrop",
   },
   {
-    text: "Designed geospatial APIs and patrol routing over a weighted crime-density graph.",
-    source: "OptiPatrol",
-    href: "https://github.com/souravvoid/Crime-Hotspot-Prediction-and-Patrol-Optimization-System",
+    text: "Built a read-only FastAPI service that cleans 325 job listings and filters fresher-friendly roles.",
+    source: "job-feed-starter",
+    href: "https://github.com/souravvoid/job-feed-starter",
   },
   {
     text: "Exploring local-first AI with offline semantic search and document chat.",

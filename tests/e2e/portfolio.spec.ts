@@ -93,6 +93,15 @@ test("project, social, and résumé links are present and valid", async ({ page 
   );
   await expect(currentProject).toHaveCount(1);
 
+  const contribution = page.locator(
+    '#now a[aria-label*="open the pull request on GitHub"]',
+  );
+  await expect(contribution).toHaveCount(1);
+  await expect(contribution).toHaveAttribute(
+    "href",
+    "https://github.com/datazip-inc/olake-go/pull/1413",
+  );
+
   const hero = page.locator("main");
   await expect(hero.locator('a[href="https://github.com/souravvoid"]').first()).toBeVisible();
   await expect(

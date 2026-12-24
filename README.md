@@ -75,7 +75,7 @@ build:
 - `TicketFlow`
 - `DPI-Engine---Deep-Packet-Inspection-System`
 - `filedrop` (PeerLink)
-- `Crime-Hotspot-Prediction-and-Patrol-Optimization-System` (OptiPatrol)
+- `job-feed-starter`
 - `khoji`
 
 ## Structure

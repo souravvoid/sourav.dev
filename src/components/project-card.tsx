@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import {
   ArrowUpRight,
+  Briefcase,
   Map,
   Network,
   Search,
@@ -18,6 +19,7 @@ const projectIcons: Record<Project["icon"], LucideIcon> = {
   search: Search,
   ticket: Ticket,
   snowflake: Snowflake,
+  briefcase: Briefcase,
 };
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
