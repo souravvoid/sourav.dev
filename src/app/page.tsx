@@ -1,4 +1,4 @@
-import { CommandMenu } from "@/components/command-menu";
+import { LazyCommandMenu } from "@/components/lazy-command-menu";
 import { Hero } from "@/components/hero";
 import { HomeMascot } from "@/components/mascot/HomeMascot";
 import { SiteFooter } from "@/components/site-footer";
@@ -29,7 +29,7 @@ export default function Home() {
       </main>
 
       <SiteFooter />
-      <CommandMenu />
+      <LazyCommandMenu />
       <HomeMascot />
     </div>
   );

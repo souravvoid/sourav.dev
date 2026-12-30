@@ -51,11 +51,11 @@ export function Mascot({ size = 140, enabled = true, onReact }: MascotProps) {
       aria-label="Interactive mascot character"
       role="img"
     >
-      <svg
-        viewBox="0 0 140 140"
-        width={size}
-        height={size}
-        className={reacting ? "mascot-squash" : "mascot-breathe"}
+      <div className={reacting ? "mascot-squash" : "mascot-breathe"}>
+        <svg
+          viewBox="0 0 140 140"
+          width={size}
+          height={size}
         onClick={react}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -104,8 +104,9 @@ export function Mascot({ size = 140, enabled = true, onReact }: MascotProps) {
           {/* cheeks */}
           <circle cx="40" cy="86" r="5" fill="#fca5a5" opacity="0.5" />
           <circle cx="100" cy="86" r="5" fill="#fca5a5" opacity="0.5" />
-        </g>
-      </svg>
+          </g>
+        </svg>
+      </div>
 
       <style jsx>{`
         .mascot-root { position: fixed; bottom: 16px; right: 16px; z-index: 40; pointer-events: none; }

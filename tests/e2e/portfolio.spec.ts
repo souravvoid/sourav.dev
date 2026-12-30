@@ -24,6 +24,25 @@ async function expectSectionAtTop(page: Page, id: string, maxTop = 140) {
     .toBeLessThan(maxTop);
 }
 
+// The command palette chunk is lazy-loaded, so an early Ctrl+K can be
+// missed before its listener registers. Re-press until the dialog opens.
+async function openCommandMenuWithKeyboard(page: Page) {
+  const dialog = page.getByRole("dialog", { name: "Command menu" });
+
+  await expect
+    .poll(
+      async () => {
+        if (await dialog.isVisible().catch(() => false)) return true;
+        await page.keyboard.press("Control+K");
+        return dialog.isVisible().catch(() => false);
+      },
+      { message: "command palette should open", timeout: 10_000 },
+    )
+    .toBe(true);
+
+  return dialog;
+}
+
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => localStorage.removeItem("theme"));
@@ -121,10 +140,7 @@ test("project, social, and résumé links are present and valid", async ({ page 
 });
 
 test("command palette opens, filters, navigates, and closes", async ({ page }) => {
-  await page.keyboard.press("Control+K");
-
-  const dialog = page.getByRole("dialog", { name: "Command menu" });
-  await expect(dialog).toBeVisible();
+  const dialog = await openCommandMenuWithKeyboard(page);
   await expect(dialog.getByRole("combobox")).toBeFocused();
 
   await dialog.getByRole("combobox").fill("work");
@@ -140,8 +156,7 @@ test("command palette opens, filters, navigates, and closes", async ({ page }) =
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 
-  await page.keyboard.press("Control+K");
-  await expect(dialog).toBeVisible();
+  await openCommandMenuWithKeyboard(page);
   await dialog.getByRole("combobox").fill("no-such-command");
   await expect(dialog.getByText(/No results for/)).toBeVisible();
 });
@@ -149,8 +164,7 @@ test("command palette opens, filters, navigates, and closes", async ({ page }) =
 test("copy email action writes the address to the clipboard", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
-  await page.keyboard.press("Control+K");
-  const dialog = page.getByRole("dialog", { name: "Command menu" });
+  const dialog = await openCommandMenuWithKeyboard(page);
   await dialog.getByRole("option", { name: "Copy email address" }).click();
 
   await expect(dialog.getByRole("option", { name: "Email copied" })).toBeVisible();
